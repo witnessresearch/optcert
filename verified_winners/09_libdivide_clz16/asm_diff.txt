@@ -1,0 +1,16 @@
+=== OptCert Assembly Diff: 09_libdivide_clz16 (lzcnt_u16_direct) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=5 -> opt=2
+
+--- ORIGINAL (upstream) ---
+0000000000001c00 <export_orig>:
+    1c00:	movzx  eax,di
+    1c03:	lzcnt  eax,eax
+    1c07:	sub    eax,0x10
+    1c0a:	ret
+    1c0b:	nop    DWORD PTR [rax+rax*1+0x0]
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+0000000000001c10 <export_opt>:
+    1c10:	lzcnt  ax,di
+    1c15:	ret

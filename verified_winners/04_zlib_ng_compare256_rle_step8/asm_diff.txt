@@ -1,0 +1,60 @@
+=== OptCert Assembly Diff: 04_zlib_ng_compare256_rle_step8 (swar_xor_tzcnt) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=43 -> opt=8
+
+--- ORIGINAL (upstream) ---
+0000000000002af0 <export_orig>:
+    2af0:	xor    edx,edx
+    2af2:	cmp    sil,dil
+    2af5:	jne    2b05 <export_orig+0x15>
+    2af7:	mov    rax,rdi
+    2afa:	mov    ecx,esi
+    2afc:	mov    edx,0x1
+    2b01:	cmp    ah,cl
+    2b03:	je     2b10 <export_orig+0x20>
+    2b05:	mov    eax,edx
+    2b07:	ret
+    2b08:	nop    DWORD PTR [rax+rax*1+0x0]
+    2b10:	mov    rcx,rdi
+    2b13:	shr    rcx,0x10
+    2b17:	mov    edx,0x2
+    2b1c:	cmp    sil,cl
+    2b1f:	jne    2b05 <export_orig+0x15>
+    2b21:	mov    rcx,rdi
+    2b24:	shr    rcx,0x18
+    2b28:	mov    edx,0x3
+    2b2d:	cmp    sil,cl
+    2b30:	jne    2b05 <export_orig+0x15>
+    2b32:	mov    rcx,rdi
+    2b35:	shr    rcx,0x20
+    2b39:	mov    edx,0x4
+    2b3e:	cmp    sil,cl
+    2b41:	jne    2b05 <export_orig+0x15>
+    2b43:	mov    rcx,rdi
+    2b46:	shr    rcx,0x28
+    2b4a:	mov    edx,0x5
+    2b4f:	cmp    sil,cl
+    2b52:	jne    2b05 <export_orig+0x15>
+    2b54:	mov    rcx,rdi
+    2b57:	shr    rcx,0x30
+    2b5b:	mov    edx,0x6
+    2b60:	cmp    sil,cl
+    2b63:	jne    2b05 <export_orig+0x15>
+    2b65:	shr    rax,0x38
+    2b69:	xor    edx,edx
+    2b6b:	cmp    sil,al
+    2b6e:	sete   dl
+    2b71:	add    edx,0x7
+    2b74:	jmp    2b05 <export_orig+0x15>
+    2b76:	cs nop WORD PTR [rax+rax*1+0x0]
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+0000000000002b80 <export_opt>:
+    2b80:	movabs rax,0x101010101010101
+    2b8a:	movzx  esi,sil
+    2b8e:	imul   rsi,rax
+    2b92:	xor    eax,eax
+    2b94:	xor    rsi,rdi
+    2b97:	tzcnt  rax,rsi
+    2b9c:	shr    rax,0x3
+    2ba0:	ret

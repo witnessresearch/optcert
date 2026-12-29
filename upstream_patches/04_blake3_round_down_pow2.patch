@@ -1,0 +1,12 @@
+--- a/c/blake3_impl.h
++++ b/c/blake3_impl.h
+@@ -145,7 +145,11 @@ INLINE unsigned int popcnt(uint64_t x) {
+ // Largest power of two less than or equal to x. As a special case, returns 1
+ // when x is 0. 
+ INLINE uint64_t round_down_to_power_of_2(uint64_t x) {
++#if defined(__GNUC__) || defined(__clang__)
++  return 0x8000000000000000ULL >> (unsigned int)__builtin_clzll(x | 1ULL);
++#else
+   return 1ULL << highest_one(x | 1);
++#endif
+ }

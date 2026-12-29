@@ -1,0 +1,49 @@
+=== OptCert Assembly Diff: 01_zlib_ng_zng_bitreverse16 (swar_butterfly_bswap16) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=20 -> opt=20
+
+--- ORIGINAL (upstream) ---
+0000000000002a50 <export_orig>:
+    2a50:	mov    edx,edi
+    2a52:	shr    dx,0x8
+    2a56:	mov    r8d,0x80200802
+    2a5c:	movzx  eax,dil
+    2a60:	movzx  edx,dx
+    2a63:	imul   rdx,r8
+    2a67:	imul   rax,r8
+    2a6b:	movabs rsi,0x884422110
+    2a75:	movabs rcx,0x101010101
+    2a7f:	and    rdx,rsi
+    2a82:	and    rax,rsi
+    2a85:	imul   rdx,rcx
+    2a89:	imul   rax,rcx
+    2a8d:	shr    rdx,0x20
+    2a91:	shr    rax,0x20
+    2a95:	movzx  edx,dl
+    2a98:	shl    eax,0x8
+    2a9b:	or     eax,edx
+    2a9d:	ret
+    2a9e:	xchg   ax,ax
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+0000000000002aa0 <export_opt>:
+    2aa0:	mov    WORD PTR [rsp-0x2],di
+    2aa5:	movbe  di,WORD PTR [rsp-0x2]
+    2aac:	movzx  edi,di
+    2aaf:	lea    eax,[rdi+rdi*1]
+    2ab2:	shr    edi,1
+    2ab4:	and    eax,0xaaaa
+    2ab9:	and    edi,0x5555
+    2abf:	or     eax,edi
+    2ac1:	lea    edx,[rax*4+0x0]
+    2ac8:	shr    eax,0x2
+    2acb:	and    eax,0x3333
+    2ad0:	and    edx,0xcccc
+    2ad6:	or     edx,eax
+    2ad8:	mov    eax,edx
+    2ada:	shl    eax,0x4
+    2add:	shr    edx,0x4
+    2ae0:	and    eax,0xf0f0
+    2ae5:	and    edx,0xf0f
+    2aeb:	or     eax,edx
+    2aed:	ret

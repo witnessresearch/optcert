@@ -1,0 +1,66 @@
+=== OptCert Assembly Diff: 05_musl_strlen_first_zero (swar_haszero_tzcnt) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=49 -> opt=8
+
+--- ORIGINAL (upstream) ---
+00000000000022f0 <export_orig>:
+    22f0:	movabs rax,0xfefefefefefefeff
+    22fa:	add    rax,rdi
+    22fd:	movabs rcx,0x8080808080808080
+    2307:	mov    edx,0x8
+    230c:	andn   rax,rdi,rax
+    2311:	test   rax,rcx
+    2314:	je     2360 <export_orig+0x70>
+    2316:	test   dil,dil
+    2319:	je     236a <export_orig+0x7a>
+    231b:	test   edi,0xff00
+    2321:	je     236e <export_orig+0x7e>
+    2323:	test   edi,0xff0000
+    2329:	je     2375 <export_orig+0x85>
+    232b:	test   edi,0xff000000
+    2331:	je     237c <export_orig+0x8c>
+    2333:	mov    rax,rdi
+    2336:	shr    rax,0x20
+    233a:	test   al,al
+    233c:	je     2383 <export_orig+0x93>
+    233e:	mov    rax,rdi
+    2341:	shr    rax,0x28
+    2345:	test   al,al
+    2347:	je     238a <export_orig+0x9a>
+    2349:	mov    rax,rdi
+    234c:	shr    rax,0x30
+    2350:	test   al,al
+    2352:	je     2363 <export_orig+0x73>
+    2354:	xor    edx,edx
+    2356:	shr    rdi,0x38
+    235a:	setne  dl
+    235d:	add    edx,0x7
+    2360:	mov    eax,edx
+    2362:	ret
+    2363:	mov    edx,0x6
+    2368:	jmp    2360 <export_orig+0x70>
+    236a:	xor    edx,edx
+    236c:	jmp    2360 <export_orig+0x70>
+    236e:	mov    edx,0x1
+    2373:	jmp    2360 <export_orig+0x70>
+    2375:	mov    edx,0x2
+    237a:	jmp    2360 <export_orig+0x70>
+    237c:	mov    edx,0x3
+    2381:	jmp    2360 <export_orig+0x70>
+    2383:	mov    edx,0x4
+    2388:	jmp    2360 <export_orig+0x70>
+    238a:	mov    edx,0x5
+    238f:	jmp    2360 <export_orig+0x70>
+    2391:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    239c:	nop    DWORD PTR [rax+0x0]
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+00000000000023a0 <export_opt>:
+    23a0:	movabs rax,0xfefefefefefefeff
+    23aa:	add    rax,rdi
+    23ad:	movabs rdx,0x8080808080808080
+    23b7:	andn   rax,rdi,rax
+    23bc:	and    rax,rdx
+    23bf:	tzcnt  rax,rax
+    23c4:	shr    rax,0x3
+    23c8:	ret

@@ -1,0 +1,16 @@
+--- a/src/string/strlen.c
++++ b/src/string/strlen.c
+@@ -13,7 +13,12 @@ size_t strlen(const char *s)
+ 	typedef size_t __attribute__((__may_alias__)) word;
+ 	const word *w;
+ 	for (; (uintptr_t)s % ALIGN; s++) if (!*s) return s-a;
+-	for (w = (const void *)s; !HASZERO(*w); w++);
++	for (w = (const void *)s; ; w++) {
++		size_t m = HASZERO(*w);
++		if (m) {
++			return ((const char *)w - a) + ((size_t)__builtin_ctzl(m) >> 3);
++		}
++	}
+ 	s = (const void *)w;
+ #endif
+ 	for (; *s; s++);

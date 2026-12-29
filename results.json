@@ -1,0 +1,533 @@
+{
+  "cegis_gfni_synthesis": {
+    "synthesized_matrix": "0x8040201008040201",
+    "cegis_iterations": 8,
+    "counterexamples": [
+      "0x71F0",
+      "0x9181",
+      "0xA0A0",
+      "0x2010",
+      "0x0008",
+      "0x0002",
+      "0x0004"
+    ],
+    "elapsed_ms": 650.18,
+    "status": "UNSAT"
+  },
+  "kernels": [
+    {
+      "id": "01_zlib_ng_zng_bitreverse16",
+      "library": "zlib-ng",
+      "source": "zlib-ng/fallback_builtins.h:141 (commit a77d3fd)",
+      "best_winner": "swar_butterfly_bswap16",
+      "candidates": [
+        {
+          "name": "gfni_noswap_buggy",
+          "gate1": "PASS",
+          "gate2": "FAIL",
+          "gate3": "SAT",
+          "z3_ms": 70.95,
+          "counterexample": {
+            "value": "0xd926"
+          }
+        },
+        {
+          "name": "gfni_bswap16",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 36.62,
+          "lat_orig": 64.653,
+          "lat_opt": 64.5733,
+          "lat_speedup_pct": 0.12,
+          "lat_speedup_x": 1.0,
+          "tp_orig": 10.7636,
+          "tp_opt": 5.4342,
+          "tp_speedup_pct": 49.51,
+          "tp_speedup_x": 1.98,
+          "passed_gate4": true
+        },
+        {
+          "name": "swar_butterfly_bswap16",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 40.75,
+          "lat_orig": 69.9787,
+          "lat_opt": 100.5964,
+          "lat_speedup_pct": -43.75,
+          "lat_speedup_x": 0.7,
+          "tp_orig": 13.2947,
+          "tp_opt": 4.5605,
+          "tp_speedup_pct": 65.7,
+          "tp_speedup_x": 2.92,
+          "passed_gate4": true
+        },
+        {
+          "name": "bswap16_then_gfni",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 42.87,
+          "lat_orig": 77.4081,
+          "lat_opt": 90.6754,
+          "lat_speedup_pct": -17.14,
+          "lat_speedup_x": 0.85,
+          "tp_orig": 13.6153,
+          "tp_opt": 55.6903,
+          "tp_speedup_pct": -309.03,
+          "tp_speedup_x": 0.24,
+          "passed_gate4": false
+        }
+      ]
+    },
+    {
+      "id": "02_zlib_ng_bi_reverse",
+      "library": "zlib-ng",
+      "source": "zlib-ng/deflate_p.h:134 (commit a77d3fd)",
+      "best_winner": "swar_butterfly_shrx",
+      "candidates": [
+        {
+          "name": "gfni_bswap_shrx",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 124.1,
+          "lat_orig": 78.1514,
+          "lat_opt": 63.4416,
+          "lat_speedup_pct": 18.82,
+          "lat_speedup_x": 1.23,
+          "tp_orig": 13.5347,
+          "tp_opt": 60.5734,
+          "tp_speedup_pct": -347.54,
+          "tp_speedup_x": 0.22,
+          "passed_gate4": true
+        },
+        {
+          "name": "swar_butterfly_shrx",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 121.59,
+          "lat_orig": 83.2564,
+          "lat_opt": 84.1345,
+          "lat_speedup_pct": -1.05,
+          "lat_speedup_x": 0.99,
+          "tp_orig": 15.1784,
+          "tp_opt": 5.5311,
+          "tp_speedup_pct": 63.56,
+          "tp_speedup_x": 2.74,
+          "passed_gate4": true
+        }
+      ]
+    },
+    {
+      "id": "03_zlib_ng_bitreverse16_x8",
+      "library": "zlib-ng",
+      "source": "zlib-ng/inftrees.c:379 & fallback_builtins.h:141 (commit a77d3fd)",
+      "best_winner": "avx512_gfni_vprolw",
+      "candidates": [
+        {
+          "name": "gfni_vpshufb_2instr",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 502.45,
+          "lat_orig": 324.6827,
+          "lat_opt": 35.2837,
+          "lat_speedup_pct": 89.13,
+          "lat_speedup_x": 9.2,
+          "tp_orig": 202.1677,
+          "tp_opt": 6.4706,
+          "tp_speedup_pct": 96.8,
+          "tp_speedup_x": 31.24,
+          "passed_gate4": true
+        },
+        {
+          "name": "avx512_gfni_vprolw",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 421.55,
+          "lat_orig": 325.7852,
+          "lat_opt": 40.6302,
+          "lat_speedup_pct": 87.53,
+          "lat_speedup_x": 8.02,
+          "tp_orig": 216.8637,
+          "tp_opt": 6.8849,
+          "tp_speedup_pct": 96.83,
+          "tp_speedup_x": 31.5,
+          "passed_gate4": true
+        }
+      ]
+    },
+    {
+      "id": "04_zlib_ng_compare256_rle_step8",
+      "library": "zlib-ng",
+      "source": "zlib-ng/compare256_rle.h:17 (commit a77d3fd)",
+      "best_winner": "swar_xor_tzcnt",
+      "candidates": [
+        {
+          "name": "swar_xor_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 58.42,
+          "lat_orig": 40.1833,
+          "lat_opt": 95.9895,
+          "lat_speedup_pct": -138.88,
+          "lat_speedup_x": 0.42,
+          "tp_orig": 34.7876,
+          "tp_opt": 13.4117,
+          "tp_speedup_pct": 61.45,
+          "tp_speedup_x": 2.59,
+          "passed_gate4": true
+        },
+        {
+          "name": "avx512_neq_mask_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 45.28,
+          "lat_orig": 39.0679,
+          "lat_opt": 128.7143,
+          "lat_speedup_pct": -229.46,
+          "lat_speedup_x": 0.3,
+          "tp_orig": 32.5046,
+          "tp_opt": 13.3944,
+          "tp_speedup_pct": 58.79,
+          "tp_speedup_x": 2.43,
+          "passed_gate4": true
+        }
+      ]
+    },
+    {
+      "id": "05_musl_strlen_first_zero",
+      "library": "musl",
+      "source": "musl/src/string/strlen.c:8-19 (commit 7813e91)",
+      "best_winner": "swar_haszero_tzcnt",
+      "candidates": [
+        {
+          "name": "swar_haszero_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 197.65,
+          "lat_orig": 36.7195,
+          "lat_opt": 84.3243,
+          "lat_speedup_pct": -129.64,
+          "lat_speedup_x": 0.44,
+          "tp_orig": 31.4304,
+          "tp_opt": 9.7519,
+          "tp_speedup_pct": 68.97,
+          "tp_speedup_x": 3.22,
+          "passed_gate4": true
+        },
+        {
+          "name": "avx512_cmpeq0_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 39.62,
+          "lat_orig": 43.3785,
+          "lat_opt": 128.8351,
+          "lat_speedup_pct": -197.0,
+          "lat_speedup_x": 0.34,
+          "tp_orig": 31.97,
+          "tp_opt": 11.7362,
+          "tp_speedup_pct": 63.29,
+          "tp_speedup_x": 2.72,
+          "passed_gate4": true
+        },
+        {
+          "name": "sse2_cmpeq0_movemask_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 20.53,
+          "lat_orig": 35.6656,
+          "lat_opt": 102.8726,
+          "lat_speedup_pct": -188.44,
+          "lat_speedup_x": 0.35,
+          "tp_orig": 31.0397,
+          "tp_opt": 12.0527,
+          "tp_speedup_pct": 61.17,
+          "tp_speedup_x": 2.58,
+          "passed_gate4": true
+        }
+      ]
+    },
+    {
+      "id": "06_musl_memchr_word_step",
+      "library": "musl",
+      "source": "musl/src/string/memchr.c:18-24 (commit 7813e91)",
+      "best_winner": null,
+      "candidates": [
+        {
+          "name": "swar_xor_haszero_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 146.61,
+          "lat_orig": 31.9753,
+          "lat_opt": 106.471,
+          "lat_speedup_pct": -232.98,
+          "lat_speedup_x": 0.3,
+          "tp_orig": 12.0972,
+          "tp_opt": 14.6522,
+          "tp_speedup_pct": -21.12,
+          "tp_speedup_x": 0.83,
+          "passed_gate4": false
+        },
+        {
+          "name": "avx512_cmpeq_tzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 37.69,
+          "lat_orig": 42.7161,
+          "lat_opt": 132.0452,
+          "lat_speedup_pct": -209.12,
+          "lat_speedup_x": 0.32,
+          "tp_orig": 13.5026,
+          "tp_opt": 12.3137,
+          "tp_speedup_pct": 8.8,
+          "tp_speedup_x": 1.1,
+          "passed_gate4": false
+        }
+      ]
+    },
+    {
+      "id": "07_musl_swab_u64",
+      "library": "musl",
+      "source": "musl/src/string/swab.c:7-13 (commit 7813e91)",
+      "best_winner": "swar_mask_shift",
+      "candidates": [
+        {
+          "name": "swar_mask_shift",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 26.79,
+          "lat_orig": 39.7254,
+          "lat_opt": 30.117,
+          "lat_speedup_pct": 24.19,
+          "lat_speedup_x": 1.32,
+          "tp_orig": 6.2123,
+          "tp_opt": 3.6704,
+          "tp_speedup_pct": 40.92,
+          "tp_speedup_x": 1.69,
+          "passed_gate4": true
+        },
+        {
+          "name": "bswap64_ror16_chain",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 70.73,
+          "lat_orig": 36.0008,
+          "lat_opt": 36.6295,
+          "lat_speedup_pct": -1.75,
+          "lat_speedup_x": 0.98,
+          "tp_orig": 5.8701,
+          "tp_opt": 5.7745,
+          "tp_speedup_pct": 1.63,
+          "tp_speedup_x": 1.02,
+          "passed_gate4": false
+        }
+      ]
+    },
+    {
+      "id": "08_blake3_round_down_pow2",
+      "library": "BLAKE3",
+      "source": "BLAKE3/c/blake3_impl.h:147 (commit 5598db5)",
+      "best_winner": "msb_shrx_lzcnt",
+      "candidates": [
+        {
+          "name": "msb_shrx_lzcnt",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 87.14,
+          "lat_orig": 39.4567,
+          "lat_opt": 39.6394,
+          "lat_speedup_pct": -0.46,
+          "lat_speedup_x": 1.0,
+          "tp_orig": 13.4379,
+          "tp_opt": 6.483,
+          "tp_speedup_pct": 51.76,
+          "tp_speedup_x": 2.07,
+          "passed_gate4": true
+        },
+        {
+          "name": "msb_shrx_lzcnt_no_or1_buggy",
+          "gate1": "PASS",
+          "gate2": "FAIL",
+          "gate3": "SAT",
+          "z3_ms": 154.89,
+          "counterexample": {
+            "x": "0x0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09_libdivide_clz16",
+      "library": "libdivide",
+      "source": "libdivide/libdivide.h:462 (commit 53b36fc)",
+      "best_winner": "lzcnt_u16_direct",
+      "candidates": [
+        {
+          "name": "lzcnt_u16_direct",
+          "gate1": "PASS",
+          "gate2": "PASS",
+          "gate3": "UNSAT",
+          "z3_ms": 77.38,
+          "lat_orig": 50.3344,
+          "lat_opt": 38.2649,
+          "lat_speedup_pct": 23.98,
+          "lat_speedup_x": 1.32,
+          "tp_orig": 6.204,
+          "tp_opt": 24.635,
+          "tp_speedup_pct": -297.08,
+          "tp_speedup_x": 0.25,
+          "passed_gate4": true
+        }
+      ]
+    },
+    {
+      "id": "10_xxhash_xxh3_rrmxmx",
+      "library": "xxHash",
+      "source": "xxHash/xxhash.h:2901 (commit 2ec67ca)",
+      "best_winner": null,
+      "candidates": [
+        {
+          "name": "rorx_bmi2_reassoc",
+          "gate1": "FAIL"
+        }
+      ]
+    }
+  ],
+  "verified_winners": [
+    {
+      "kernel_id": "01_zlib_ng_zng_bitreverse16",
+      "library": "zlib-ng",
+      "source": "zlib-ng/fallback_builtins.h:141 (commit a77d3fd)",
+      "winner": "swar_butterfly_bswap16",
+      "z3_ms": 40.75,
+      "lat_orig": 69.9787,
+      "lat_opt": 100.5964,
+      "lat_speedup_pct": -43.75,
+      "lat_speedup_x": 0.7,
+      "tp_orig": 13.2947,
+      "tp_opt": 4.5605,
+      "tp_speedup_pct": 65.7,
+      "tp_speedup_x": 2.92
+    },
+    {
+      "kernel_id": "02_zlib_ng_bi_reverse",
+      "library": "zlib-ng",
+      "source": "zlib-ng/deflate_p.h:134 (commit a77d3fd)",
+      "winner": "swar_butterfly_shrx",
+      "z3_ms": 121.59,
+      "lat_orig": 83.2564,
+      "lat_opt": 84.1345,
+      "lat_speedup_pct": -1.05,
+      "lat_speedup_x": 0.99,
+      "tp_orig": 15.1784,
+      "tp_opt": 5.5311,
+      "tp_speedup_pct": 63.56,
+      "tp_speedup_x": 2.74
+    },
+    {
+      "kernel_id": "03_zlib_ng_bitreverse16_x8",
+      "library": "zlib-ng",
+      "source": "zlib-ng/inftrees.c:379 & fallback_builtins.h:141 (commit a77d3fd)",
+      "winner": "avx512_gfni_vprolw",
+      "z3_ms": 421.55,
+      "lat_orig": 325.7852,
+      "lat_opt": 40.6302,
+      "lat_speedup_pct": 87.53,
+      "lat_speedup_x": 8.02,
+      "tp_orig": 216.8637,
+      "tp_opt": 6.8849,
+      "tp_speedup_pct": 96.83,
+      "tp_speedup_x": 31.5
+    },
+    {
+      "kernel_id": "04_zlib_ng_compare256_rle_step8",
+      "library": "zlib-ng",
+      "source": "zlib-ng/compare256_rle.h:17 (commit a77d3fd)",
+      "winner": "swar_xor_tzcnt",
+      "z3_ms": 58.42,
+      "lat_orig": 40.1833,
+      "lat_opt": 95.9895,
+      "lat_speedup_pct": -138.88,
+      "lat_speedup_x": 0.42,
+      "tp_orig": 34.7876,
+      "tp_opt": 13.4117,
+      "tp_speedup_pct": 61.45,
+      "tp_speedup_x": 2.59
+    },
+    {
+      "kernel_id": "05_musl_strlen_first_zero",
+      "library": "musl",
+      "source": "musl/src/string/strlen.c:8-19 (commit 7813e91)",
+      "winner": "swar_haszero_tzcnt",
+      "z3_ms": 197.65,
+      "lat_orig": 36.7195,
+      "lat_opt": 84.3243,
+      "lat_speedup_pct": -129.64,
+      "lat_speedup_x": 0.44,
+      "tp_orig": 31.4304,
+      "tp_opt": 9.7519,
+      "tp_speedup_pct": 68.97,
+      "tp_speedup_x": 3.22
+    },
+    {
+      "kernel_id": "07_musl_swab_u64",
+      "library": "musl",
+      "source": "musl/src/string/swab.c:7-13 (commit 7813e91)",
+      "winner": "swar_mask_shift",
+      "z3_ms": 26.79,
+      "lat_orig": 39.7254,
+      "lat_opt": 30.117,
+      "lat_speedup_pct": 24.19,
+      "lat_speedup_x": 1.32,
+      "tp_orig": 6.2123,
+      "tp_opt": 3.6704,
+      "tp_speedup_pct": 40.92,
+      "tp_speedup_x": 1.69
+    },
+    {
+      "kernel_id": "08_blake3_round_down_pow2",
+      "library": "BLAKE3",
+      "source": "BLAKE3/c/blake3_impl.h:147 (commit 5598db5)",
+      "winner": "msb_shrx_lzcnt",
+      "z3_ms": 87.14,
+      "lat_orig": 39.4567,
+      "lat_opt": 39.6394,
+      "lat_speedup_pct": -0.46,
+      "lat_speedup_x": 1.0,
+      "tp_orig": 13.4379,
+      "tp_opt": 6.483,
+      "tp_speedup_pct": 51.76,
+      "tp_speedup_x": 2.07
+    },
+    {
+      "kernel_id": "09_libdivide_clz16",
+      "library": "libdivide",
+      "source": "libdivide/libdivide.h:462 (commit 53b36fc)",
+      "winner": "lzcnt_u16_direct",
+      "z3_ms": 77.38,
+      "lat_orig": 50.3344,
+      "lat_opt": 38.2649,
+      "lat_speedup_pct": 23.98,
+      "lat_speedup_x": 1.32,
+      "tp_orig": 6.204,
+      "tp_opt": 24.635,
+      "tp_speedup_pct": -297.08,
+      "tp_speedup_x": 0.25
+    }
+  ]
+}

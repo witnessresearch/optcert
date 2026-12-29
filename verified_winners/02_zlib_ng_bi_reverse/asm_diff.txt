@@ -1,0 +1,58 @@
+=== OptCert Assembly Diff: 02_zlib_ng_bi_reverse (swar_butterfly_shrx) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=26 -> opt=23
+
+--- ORIGINAL (upstream) ---
+0000000000002b10 <export_orig>:
+    2b10:	mov    edx,edi
+    2b12:	shr    dx,0x8
+    2b16:	mov    r8d,0x80200802
+    2b1c:	movzx  eax,dil
+    2b20:	movzx  edx,dx
+    2b23:	imul   rdx,r8
+    2b27:	imul   rax,r8
+    2b2b:	mov    r9d,esi
+    2b2e:	movabs rsi,0x884422110
+    2b38:	movabs rcx,0x101010101
+    2b42:	and    rdx,rsi
+    2b45:	and    rax,rsi
+    2b48:	imul   rdx,rcx
+    2b4c:	imul   rax,rcx
+    2b50:	shr    rdx,0x20
+    2b54:	shr    rax,0x20
+    2b58:	movzx  edx,dl
+    2b5b:	shl    eax,0x8
+    2b5e:	or     eax,edx
+    2b60:	mov    edx,0x10
+    2b65:	sub    edx,r9d
+    2b68:	movzx  eax,ax
+    2b6b:	sarx   eax,eax,edx
+    2b70:	ret
+    2b71:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    2b7c:	nop    DWORD PTR [rax+0x0]
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+0000000000002b80 <export_opt>:
+    2b80:	mov    WORD PTR [rsp-0x2],di
+    2b85:	movbe  di,WORD PTR [rsp-0x2]
+    2b8c:	movzx  edi,di
+    2b8f:	lea    eax,[rdi+rdi*1]
+    2b92:	shr    edi,1
+    2b94:	and    eax,0xaaaa
+    2b99:	and    edi,0x5555
+    2b9f:	or     eax,edi
+    2ba1:	lea    edx,[rax*4+0x0]
+    2ba8:	shr    eax,0x2
+    2bab:	and    eax,0x3333
+    2bb0:	and    edx,0xcccc
+    2bb6:	or     edx,eax
+    2bb8:	mov    eax,edx
+    2bba:	shl    eax,0x4
+    2bbd:	shr    edx,0x4
+    2bc0:	and    edx,0xf0f
+    2bc6:	and    eax,0xf0f0
+    2bcb:	or     eax,edx
+    2bcd:	mov    edx,0x10
+    2bd2:	sub    edx,esi
+    2bd4:	shrx   eax,eax,edx
+    2bd9:	ret

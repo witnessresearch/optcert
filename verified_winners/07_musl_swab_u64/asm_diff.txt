@@ -1,0 +1,24 @@
+=== OptCert Assembly Diff: 07_musl_swab_u64 (swar_mask_shift) ===
+Compiler: gcc -O3 -march=native (Intel Xeon Platinum 8481C / Sapphire Rapids)
+Instruction count (export wrapper): orig=6 -> opt=9
+
+--- ORIGINAL (upstream) ---
+0000000000001b80 <export_orig>:
+    1b80:	vmovq  xmm1,rdi
+    1b85:	vpshufb xmm0,xmm1,XMMWORD PTR [rip+0x4c2]        # 2050 <_IO_stdin_used+0x50>
+    1b8e:	vmovq  rax,xmm0
+    1b93:	ret
+    1b94:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    1b9f:	nop
+
+--- OPTIMIZED (OptCert UNSAT-verified) ---
+0000000000001ba0 <export_opt>:
+    1ba0:	mov    rax,rdi
+    1ba3:	shl    rax,0x8
+    1ba7:	movabs rdx,0xff00ff00ff00ff00
+    1bb1:	and    rax,rdx
+    1bb4:	shr    rdi,0x8
+    1bb8:	movabs rdx,0xff00ff00ff00ff
+    1bc2:	and    rdi,rdx
+    1bc5:	or     rax,rdi
+    1bc8:	ret
